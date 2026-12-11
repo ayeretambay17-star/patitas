@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patitas | Gestión de Mascotas</title>
+  <link rel="stylesheet" href="styles (2).css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <section class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginForm">
+      <div class="login-brand">
+        <img class="login-logo-image" src="logo-patitas.png" alt="Patitas Veterinaria">
+      </div>
+      <p class="login-eyebrow">PORTAL DE ACCESO</p>
+      <h2>Bienvenido de nuevo</h2>
+      <p class="login-subtitle">Ingresá tus datos para acceder al sistema.</p>
+      <label for="loginEmail">Correo electrónico</label>
+      <div class="login-input-wrap"><span>✉</span><input id="loginEmail" type="email" autocomplete="username" required></div>
+      <div class="login-password-label"><label for="loginPassword">Contraseña</label><span>Acceso seguro</span></div>
+      <div class="login-input-wrap"><span>♙</span><input id="loginPassword" type="password" autocomplete="current-password" required><button type="button" id="togglePassword" aria-label="Mostrar contraseña">◉</button></div>
+      <label class="login-remember"><input type="checkbox" id="rememberLogin"> Recordar mi sesión</label>
+      <button class="login-submit" type="submit">Iniciar sesión <span>→</span></button>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <p class="login-footnote">Acceso al panel de gestión veterinaria</p>
+    </form>
+  </section>
+
+  <div class="app-shell login-hidden" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img class="brand-icon" src="logo-patitas.png" alt="Logo de Patitas Veterinaria">
+        <div><strong>Patitas</strong><small>Sistema de Gestión</small></div>
+      </div>
+      <nav class="nav-menu">
+        <button class="nav-link active" data-page="inicio"><span>⌂</span> Inicio</button>
+        <button class="nav-link" data-page="clientes"><span>♙</span> Clientes</button>
+        <button class="nav-link" data-page="mascotas"><span>🐾</span> Mascotas</button>
+        <button class="nav-link" data-page="productos"><span>▣</span> Productos</button>
+        <button class="nav-link" data-page="stock"><span>▤</span> Stock</button>
+        <button class="nav-link" data-page="ventas"><span>🛒</span> Ventas</button>
+        <button class="nav-link" data-page="compras"><span>🛍</span> Compras</button>
+        <button class="nav-link" data-page="internaciones"><span>🏥</span> Internación y guardería</button>
+        <button class="nav-link" data-page="vacunas"><span>💉</span> Vacunas y desparasit.</button>
+        <button class="nav-link" data-page="deudas"><span>💳</span> Deudas</button>
+        <button class="nav-link" data-page="reportes"><span>▥</span> Reportes</button>
+        <button class="nav-link nav-logout" id="logoutButton" type="button"><span>↪</span> Cerrar sesión</button>
+      </nav>
+      <div class="sidebar-pet"><div class="pet-art">🐶 🐱</div><p>¡Cuidamos lo que amas!</p><span>♡</span></div>
+      <div class="sidebar-footer">Patitas © 2026</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+        <div class="breadcrumb">Sistema <span>/</span> <b id="currentSection">Inicio</b></div>
+        <div class="top-actions">
+          <button class="icon-button" id="alertButton" title="Ver alertas">♧<i id="alertDot"></i></button>
+          <div class="user-chip"><div class="avatar">CA</div><div><b>Administrador</b><small id="signedInEmail">veterinaria@gmail.com</small></div></div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-inicio">
+        <div class="welcome-row">
+          <div><p class="eyebrow">PANEL PRINCIPAL</p><h1>¡Hola, Administrador! <span>🐾</span></h1><p class="muted">Bienvenido al sistema de gestión de mascotas.</p></div>
+          <div class="today" id="todayDate"></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card blue"><div class="stat-icon">♙</div><div><span>Clientes</span><strong id="countClientes">0</strong><a data-go="clientes">Ver clientes →</a></div></article>
+          <article class="stat-card green"><div class="stat-icon">🐾</div><div><span>Mascotas</span><strong id="countMascotas">0</strong><a data-go="mascotas">Ver mascotas →</a></div></article>
+          <article class="stat-card purple"><div class="stat-icon">▣</div><div><span>Productos</span><strong id="countProductos">0</strong><a data-go="productos">Ver productos →</a></div></article>
+          <article class="stat-card orange"><div class="stat-icon">⚠</div><div><span>Stock bajo</span><strong id="countStockBajo">0</strong><a data-go="stock">Ver inventario →</a></div></article>
+          <article class="stat-card pink"><div class="stat-icon">♧</div><div><span>Alertas</span><strong id="countAlertas">0</strong><a data-go="stock">Ver alertas →</a></div></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Productos con stock bajo</h2><p>Productos que necesitan reposición</p></div><button class="text-button" data-go="stock">Ver todos →</button></div>
+            <div class="table-wrap"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Stock</th><th>Estado</th></tr></thead><tbody id="lowStockTable"></tbody></table></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Últimas ventas</h2><p>Movimientos recientes</p></div><button class="text-button" data-go="ventas">Ver todas →</button></div>
+            <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Cliente</th><th>Total</th></tr></thead><tbody id="latestSalesTable"></tbody></table></div>
+          </article>
+        </div>
+        <div class="welcome-banner"><div><span>UN LUGAR PARA CUIDARLOS</span><h2>Más que mascotas, son familia.</h2><p>Organizá tus clientes, mascotas e inventario desde un solo lugar.</p></div><div class="banner-logo"><img src="logo-patitas.png" alt="Logo de Patitas Veterinaria"></div></div>
+      </section>
+
+      <section class="page" id="page-clientes">
+        <div class="page-heading"><div><p class="eyebrow">GESTIÓN</p><h1>Clientes</h1><p class="muted">Administrá los datos de tus clientes.</p></div><button class="primary-button" data-add="clientes">＋ Nuevo cliente</button></div>
+        <div class="toolbar"><input class="search-input" id="searchClientes" placeholder="⌕  Buscar cliente por nombre o DNI..."></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Nombre y apellido</th><th>DNI</th><th>Teléfono</th><th>Email</th><th>Dirección</th><th>Acciones</th></tr></thead><tbody id="clientesTable"></tbody></table></div><div class="table-foot" id="clientesFoot"></div></div>
+      </section>
+
+      <section class="page" id="page-mascotas">
+        <div class="page-heading"><div><p class="eyebrow">GESTIÓN</p><h1>Mascotas</h1><p class="muted">Registrá y consultá las mascotas de tus clientes.</p></div><button class="primary-button" data-add="mascotas">＋ Nueva mascota</button></div>
+        <div class="toolbar"><input class="search-input" id="searchMascotas" placeholder="⌕  Buscar mascota..."></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Mascota</th><th>Especie / Raza</th><th>Sexo / Edad</th><th>Chip</th><th>Estado</th><th>Comentario</th><th>Dueño</th><th>Acciones</th></tr></thead><tbody id="mascotasTable"></tbody></table></div><div class="table-foot" id="mascotasFoot"></div></div>
+      </section>
+
+      <section class="page" id="page-productos">
+        <div class="page-heading"><div><p class="eyebrow">INVENTARIO</p><h1>Productos</h1><p class="muted">Administrá los productos disponibles.</p></div><button class="primary-button" data-add="productos">＋ Nuevo producto</button></div>
+        <div class="toolbar"><input class="search-input" id="searchProductos" placeholder="⌕  Buscar producto..."></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Código</th><th>Producto</th><th>Categoría</th><th>Marca</th><th>Precio</th><th>Stock</th><th>Vencimiento</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="productosTable"></tbody></table></div><div class="table-foot" id="productosFoot"></div></div>
+      </section>
+
+      <section class="page" id="page-stock">
+        <div class="page-heading"><div><p class="eyebrow">INVENTARIO</p><h1>Control de stock</h1><p class="muted">Controlá las existencias y detectá productos por agotarse.</p></div><button class="primary-button" data-add="stock">＋ Actualizar stock</button></div>
+        <div class="stats-inline"><div><span>Productos registrados</span><b id="stockTotal">0</b></div><div><span>Stock bajo</span><b id="stockLow">0</b></div><div><span>Unidades disponibles</span><b id="stockUnits">0</b></div></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Stock actual</th><th>Stock mínimo</th><th>Vencimiento</th><th>Estado</th></tr></thead><tbody id="stockTable"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-ventas">
+        <div class="page-heading"><div><p class="eyebrow">MOVIMIENTOS</p><h1>Ventas</h1><p class="muted">Registrá las ventas de productos.</p></div><button class="primary-button" data-add="ventas">＋ Nueva venta</button></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Cliente</th><th>Producto</th><th>Cantidad</th><th>Total</th></tr></thead><tbody id="ventasTable"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-compras">
+        <div class="page-heading">
+          <div><p class="eyebrow">MOVIMIENTOS</p><h1>Compras</h1><p class="muted">Registrá las compras a proveedores y reposiciones.</p></div>
+          <button class="primary-button" data-add="compras">＋ Nueva compra</button>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Fecha</th><th>Concepto / Proveedor</th><th>Producto</th><th>Cantidad</th><th>Total</th><th>Acciones</th></tr></thead>
+              <tbody id="comprasTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-internaciones">
+        <div class="page-heading">
+          <div><p class="eyebrow">CUIDADOS</p><h1>Atencion veterinaria</h1><p class="muted">Control de mascotas internadas o en guardería.</p></div>
+          <button class="primary-button" data-add="internaciones">＋ Nuevo ingreso</button>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+           <table>
+  <thead>
+    <tr>
+      <th>Mascota</th>
+      <th>Fecha de atención</th>
+      <th>Motivo</th>
+      <th>Diagnóstico</th>
+      <th>Tratamiento</th>
+      <th>Veterinario</th>
+      <th>Próximo control</th>
+      <th>Estado</th>
+      <th>Observaciones</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody id="internacionesTable"></tbody>
+</table> 
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-vacunas">
+        <div class="page-heading">
+          <div><p class="eyebrow">HISTORIAL CLÍNICO</p><h1>Vacunas y desparasitaciones</h1><p class="muted">Registrá aplicaciones y próximos refuerzos.</p></div>
+          <button class="primary-button" data-add="vacunas">＋ Nuevo registro</button>
+        </div>
+        <div class="toolbar"><input class="search-input" id="searchVacunas" placeholder="⌕  Buscar por mascota o aplicación..."></div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Fecha</th><th>Mascota</th><th>Tipo</th><th>Producto / Aplicación</th><th>Próxima fecha</th><th>Acciones</th></tr></thead>
+              <tbody id="vacunasTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-deudas">
+        <div class="page-heading">
+          <div><p class="eyebrow">FINANZAS</p><h1>Control de deudas</h1><p class="muted">Filtrá saldos pendientes por cliente, mascota o monto.</p></div>
+          <button class="primary-button" data-add="deudas">＋ Registrar deuda</button>
+        </div>
+        <div class="toolbar" style="display:flex;flex-wrap:wrap;gap:10px">
+          <input class="search-input" id="filterDeudaCliente" placeholder="Cliente...">
+          <input class="search-input" id="filterDeudaPaciente" placeholder="Paciente...">
+          <input class="search-input" id="filterDeudaMin" type="number" placeholder="Mayor que ($)">
+          <input class="search-input" id="filterDeudaMax" type="number" placeholder="Menor que ($)">
+          <button type="button" class="secondary-button" id="clearDeudaFilters">Limpiar</button>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Cliente</th><th>Paciente</th><th>Concepto</th><th>Monto ($)</th><th>Estado</th><th>Acciones</th></tr></thead>
+              <tbody id="deudasTable"></tbody>
+            </table>
+          </div>
+          <div class="table-foot" id="deudasFoot"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-reportes">
+        <div class="page-heading"><div><p class="eyebrow">RESUMEN</p><h1>Reportes</h1><p class="muted">Resumen general de la actividad del sistema.</p></div><button class="secondary-button" id="exportButton">⇩ Exportar resumen</button></div>
+        <div class="report-grid"><div class="report-card"><span>Clientes registrados</span><b id="reportClientes">0</b><small>Personas cargadas</small></div><div class="report-card"><span>Mascotas registradas</span><b id="reportMascotas">0</b><small>Animales cargados</small></div><div class="report-card"><span>Productos</span><b id="reportProductos">0</b><small>Artículos en inventario</small></div><div class="report-card"><span>Total vendido</span><b id="reportVentas">$0</b><small>Ventas registradas</small></div></div>
+        <div class="panel report-note"><h2>Estado del inventario</h2><p id="reportStockText"></p></div>
+      </section>
+    </main>
+  </div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-header"><div><p class="eyebrow">FORMULARIO</p><h2 id="modalTitle">Nuevo registro</h2></div><button class="close-button" id="closeModal">×</button></div>
+      <form id="recordForm"><div id="formFields" class="form-grid"></div><div class="modal-actions"><button type="button" class="secondary-button" id="cancelModal">Cancelar</button><button type="submit" class="primary-button">Guardar</button></div></form>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,1 @@
+window.PATITAS_SUPABASE_CONFIG = { url: "https://dcwukhjfjmhzbovkhbda.supabase.co", anonKey: "sb_publishable__k88KFNSlgSo_LYzYcpAOA_ubFlD4m4" };
